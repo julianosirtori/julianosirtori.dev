@@ -1,0 +1,125 @@
+---
+title: "Hire a React developer: what to check first"
+date: 2026-12-21
+description: "Hiring a React developer? Freelancer, agency, or full-time hire, what to check in a portfolio, interview questions, and the red flags to watch for."
+meta:
+  keywords:
+    - hire react developer
+    - freelance react developer
+    - react programmer
+    - react
+    - typescript
+    - freelancer
+bannerCloudinaryId: unsplash/photo-1633356122544-f134324a6cee
+bannerCredit: Photo by [Lautaro Andreani](https://unsplash.com/@lautaroandreani)
+bannerAlt: "A computer screen showing the React logo"
+---
+
+Search for "hire a React developer" and you mostly get freelance platforms and outsourcing firms with a contact form. They show profiles and hourly rates, but rarely tell you how to separate someone who writes React well from someone who can only put a component together.
+
+I'm writing from the side that gets hired. I've been programming since 2017, and React runs through almost everything I've built: aiqfome's front-end, a B2B platform at CI&T used in more than 18 countries, the HR system at Grupo Superpão, and my own projects like [Prompter](https://prompter.julianosirtori.dev/), a teleprompter that runs in the browser. This is the checklist I'd use if I were the one hiring.
+
+## What kind of project needs React
+
+React is a library for building interfaces. It earns its place when a screen holds a lot of state and a lot of interaction:
+
+- **Dashboards and admin panels.** Internal tools, customer portals, back offices full of tables, filters, and forms.
+- **Apps behind a login.** A SaaS where people spend their day inside the product and never arrive from Google.
+- **Installable apps and PWAs.** Tools that run in the browser and on the phone, sometimes offline.
+- **Mobile apps.** With React Native and Expo, much of what a React developer knows carries over to iOS and Android.
+
+If the project needs to rank on Google, like a company site, a blog, or a catalog, the picture shifts: you probably want React with Next.js. I wrote a separate post on [what to check before hiring a Next.js developer](/en/blog/contratar-desenvolvedor-nextjs). This one is about React in general.
+
+## Freelancer, agency, or full-time hire
+
+There's no single right answer. It depends on how long the project will run and who looks after it afterwards.
+
+- **Full-time hire.** Makes sense when the product is your business and will keep changing for years. You get someone who knows the codebase deeply. The hiring process is longer, and so is the commitment.
+- **Agency or outsourcing.** Design, project management, and development in one package, and they replace people who leave. Useful when nobody on your side is technical. Ask who will actually write the code and whether that person stays until the end.
+- **Direct freelancer.** You talk to the person writing the code, with no middleman. A good fit for a project with a clear start and end, for getting an MVP out, or for adding hands to an existing team. Capacity is one person, so scope and timeline need to be clear.
+
+Freelance platforms like Upwork sit somewhere in between: you find people quickly, but the screening is on you. That's what the next sections are for.
+
+I work as a direct freelancer, so I'm not neutral. The questions below apply whichever route you take.
+
+## What to check in a React developer
+
+### Live projects, not screenshots
+
+Ask for links to working projects and use each one like a real user. Click everything, fill a form in wrong on purpose, hit the browser's back button. If the work is private, ask for a screen-share demo. Anyone can have nice screenshots.
+
+### TypeScript
+
+Almost every serious React codebase uses TypeScript now. It catches mistakes before users see them and makes the code easier to read for whoever comes next. Ask whether they use it and why. Be wary of anyone who treats types as red tape and scatters `any` everywhere.
+
+### Tests
+
+Ask how they test a component. A good answer is about testing what the user sees (clicking, typing, seeing the error message) with tools like Testing Library and Vitest or Jest, rather than a component's internals. 100% coverage isn't the goal. Tests should exist where a bug is expensive: payments, sign-up, calculations.
+
+### Accessibility
+
+Go through their projects with only a keyboard. Can you reach every button? Is the focus visible? Do form fields have labels? Do images have alt text? In React it's easy to ship a "button" that is just a clickable `div`, which locks out anyone using a screen reader.
+
+### Performance
+
+Open the projects on an ordinary phone, on mobile data. Does the screen freeze while you type into a search box? Does a long list stutter when you scroll? Does the first load drag because it downloads too much code at once? Someone who works with React every day can explain why a component re-renders for no reason and when it's worth splitting the bundle.
+
+## Interview questions
+
+1. **"Where does the state for this screen live, and why?"** Show them a screen from your product. Someone who understands React explains what stays in the component, what belongs on the server, and when a state library is worth it. "Redux for everything" usually means they haven't had to maintain a large project.
+2. **"When do you reach for `useEffect`, and when do you avoid it?"** A lot of React bugs come from effects used in the wrong place. I wrote about [React Strict Mode](/en/blog/react-strict-mode), which runs effects twice in development precisely to surface that kind of problem. It's a good way to see whether they understand what's underneath.
+3. **"Show me one of your projects and a decision you'd change today."** If they only talk about what went right, they haven't looked closely at their own code.
+4. **"How would you test this form?"** The answer shows whether they think about the user or only about the code.
+5. **"What does the project look like after you leave?"** Ask about documentation, tests, and access to the repository and hosting. The code and the accounts should be in your name.
+
+## Red flags
+
+- No live projects, and no explanation for why.
+- A deadline promised before they understand the scope.
+- They want the repository or hosting under their own account.
+- No mention of tests, or "I test by clicking around".
+- Every answer is a library name, with no word on the problem it solves.
+- They go quiet for days while you're still negotiating.
+
+One of these on its own doesn't rule anyone out. Three or four together do.
+
+## Working with me
+
+The full process is on the [work with me](/en/work-with-me) page. The short version:
+
+I don't keep a public availability calendar. I want to understand the context first: where the project is and where I can actually help. I take freelance projects depending on context, scope, and timeline, and I'm open to long-term collaborations.
+
+To start, send me a message with your details, the kind of collaboration you're after, and a short summary of the context. I reply within 24 hours. Email and LinkedIn work too.
+
+What I usually take on in React projects:
+
+- Web applications end to end with React, Next.js, Node.js, and TypeScript, from the interface to the API and the database.
+- Mobile apps with React Native and Expo, plus native Android when the product needs it.
+- LLM features inside the product, such as agents, RAG, and tools exposed over MCP.
+- Architecture and code quality reviews alongside the team that maintains the code.
+
+If you want to see what I've built before we talk, my [projects](/en/projects) are listed by year, with links to the ones that are live.
+
+## FAQ
+
+### What's the difference between hiring a React developer and a Next.js developer?
+
+Next.js is a framework built on top of React. Every Next.js developer writes React, but not every React project needs Next.js. If the project depends on search traffic, look for someone with Next.js experience. For a dashboard, an app behind a login, or a mobile app, React with the right tooling for the job is enough.
+
+### Can a React developer build a mobile app?
+
+With React Native, much of the knowledge carries over, but not all of it. Navigation, app store releases, and device features are their own subjects. Ask whether they've shipped an app, not just whether they know React.
+
+### Should I hire a freelancer or a full-time React developer?
+
+For a project with a clear start and end, or to add capacity to a team for a while, a freelancer usually works well. For a product at the center of your business that will keep evolving for years, consider someone permanent. You can also start with a freelancer and hire later, as long as the code is documented and in your name.
+
+### Do I need to know how to code to hire a React developer?
+
+No. Every check in this post works without reading a line of code: using the projects, navigating by keyboard, asking about decisions and about what happens when the work ends. If you can, bring a technical person you trust into one of the conversations.
+
+## The short version
+
+Before hiring a React developer, figure out what kind of project you have and whether it needs SEO. Pick freelancer, agency, or full-time hire based on how long the work will last. Actually use the portfolio projects, look at TypeScript, tests, accessibility, and performance, and in the interview ask about decisions, not libraries.
+
+If your project sounds like what I described, [tell me about it](/en/work-with-me).
