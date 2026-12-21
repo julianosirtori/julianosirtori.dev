@@ -1,0 +1,125 @@
+---
+title: "Contratar desenvolvedor React: o que avaliar antes"
+date: 2026-12-21
+description: "Vai contratar um desenvolvedor React? Freelancer, agência ou CLT, o que olhar no portfólio, perguntas para a entrevista e os sinais de alerta."
+meta:
+  keywords:
+    - contratar desenvolvedor react
+    - desenvolvedor react freelancer
+    - programador react
+    - react
+    - typescript
+    - freelancer
+bannerCloudinaryId: unsplash/photo-1633356122544-f134324a6cee
+bannerCredit: Photo by [Lautaro Andreani](https://unsplash.com/pt-br/@lautaroandreani)
+bannerAlt: "Tela de computador mostrando o logo do React"
+---
+
+Se você procurou "contratar desenvolvedor React", deve ter caído em marketplace e em página de outsourcing com formulário. Elas mostram perfis e preços por hora, mas quase nunca dizem como separar quem escreve React bem de quem só sabe montar um componente.
+
+Escrevo do lado de quem é contratado. Programo desde 2017, e React aparece em quase tudo que construí: o front-end do aiqfome, uma plataforma B2B na CI&T usada em mais de 18 países, o sistema de RH do Grupo Superpão e projetos meus como o [Prompter](https://prompter.julianosirtori.dev/), um teleprompter que roda no navegador. Este texto é a lista que eu usaria se estivesse do outro lado.
+
+## Para que tipo de projeto você precisa de React
+
+React é uma biblioteca para construir interfaces. Ele vale a pena quando a tela tem muito estado e muita interação:
+
+- **Painéis e dashboards.** Sistema interno, área do cliente, back-office com tabela, filtro e formulário pra todo lado.
+- **Aplicações que vivem atrás de login.** Um SaaS em que o usuário passa o dia dentro da tela, sem depender do Google para chegar até ela.
+- **Apps instaláveis e PWAs.** Ferramentas que funcionam no navegador e no celular, às vezes até sem internet.
+- **Apps mobile.** Com React Native e Expo, boa parte do conhecimento de React vai para iOS e Android.
+
+Se o projeto precisa aparecer no Google, como um site institucional, um blog ou um catálogo, o assunto muda um pouco: aí você provavelmente quer React com Next.js. Escrevi um texto separado sobre [o que checar antes de contratar um desenvolvedor Next.js](/pt/blog/contratar-desenvolvedor-nextjs). Aqui o foco é React em geral.
+
+## Freelancer, agência ou CLT
+
+Não existe resposta certa. Depende do quanto o projeto vai durar e de quem vai cuidar dele depois.
+
+- **CLT ou contrato fixo.** Faz sentido quando o produto é o seu negócio e vai evoluir por anos. Você ganha alguém que conhece o código a fundo. Em troca, o processo seletivo é mais longo e o compromisso também.
+- **Agência ou outsourcing.** Entrega design, gestão e desenvolvimento juntos, e repõe a pessoa se alguém sair. Funciona quando você não tem ninguém técnico do seu lado. O cuidado é saber quem de fato vai escrever o código e se essa pessoa fica até o fim.
+- **Freelancer direto.** Você conversa com quem programa, sem intermediário. Bom para um projeto com começo e fim, para tirar um MVP do papel ou para reforçar um time que já existe. A capacidade é de uma pessoa, então escopo e prazo precisam estar claros.
+
+Marketplaces como a Workana ficam no meio do caminho: você encontra freelancers rápido, mas a triagem fica com você. É pra isso que servem as próximas seções.
+
+Eu trabalho como freelancer direto, então não sou neutro. As perguntas abaixo valem para os três caminhos.
+
+## O que avaliar num desenvolvedor React
+
+### Projetos no ar, não prints
+
+Peça links de projetos funcionando e use cada um como usuário. Clique em tudo, preencha formulário errado de propósito, volte com o botão do navegador. Se o projeto é privado, peça uma demonstração com a tela compartilhada. Print bonito qualquer um tem.
+
+### TypeScript
+
+Hoje quase todo projeto React sério usa TypeScript. Ele pega erro antes de chegar no usuário e deixa o código mais fácil de entender para quem vier depois. Pergunte se a pessoa usa e por quê. Desconfie de quem trata os tipos como burocracia e enche o código de `any`.
+
+### Testes
+
+Pergunte como ela testa um componente. Uma boa resposta fala em testar o comportamento que o usuário vê (clicar, digitar, ver a mensagem de erro), com ferramentas como Testing Library e Vitest ou Jest, e não detalhes internos do componente. Não precisa ter cobertura de 100%. Precisa ter teste onde o erro custa caro, como pagamento, cadastro e cálculo.
+
+### Acessibilidade
+
+Navegue pelos projetos usando só o teclado. Dá pra chegar em todos os botões? O foco aparece? Os campos de formulário têm rótulo? As imagens têm texto alternativo? Em React é fácil criar um botão que é só uma `div` clicável, e quem usa leitor de tela fica de fora.
+
+### Performance
+
+Abra os projetos num celular comum, com a rede do celular. A tela trava quando você digita num campo de busca? Uma lista longa demora pra rolar? O primeiro carregamento demora porque baixa código demais de uma vez? Quem trabalha com React no dia a dia sabe explicar por que um componente renderiza de novo sem precisar, e quando vale dividir o código em partes menores.
+
+## Perguntas para a entrevista
+
+1. **"Onde fica o estado desta tela e por quê?"** Mostre uma tela do seu produto. Quem entende React explica o que fica no componente, o que vai para o servidor e quando usar uma biblioteca de estado. Quem responde "Redux pra tudo" sem pensar ainda não teve que manter um projeto grande.
+2. **"Quando você usa `useEffect`, e quando evita?"** Muito bug em React vem de efeito usado no lugar errado. Escrevi sobre o [React Strict Mode](/pt/blog/react-strict-mode), que roda os efeitos duas vezes em desenvolvimento justamente para expor esse tipo de problema. É uma boa conversa para ver se a pessoa entende o que está por trás.
+3. **"Me mostra um projeto seu e uma decisão que você mudaria hoje."** Quem só fala dos acertos ainda não olhou com calma para o próprio código.
+4. **"Como você testaria este formulário?"** A resposta mostra se ela pensa no usuário ou só no código.
+5. **"Como fica o projeto quando você sair?"** Pergunte sobre documentação, testes e acesso ao repositório e à hospedagem. O código e as contas precisam ficar no seu nome.
+
+## Sinais de alerta
+
+- Não mostra nenhum projeto no ar e não consegue explicar por quê.
+- Promete prazo antes de entender o escopo.
+- Quer manter o repositório ou a hospedagem na conta dele.
+- Não fala em testes ou diz que "testa clicando".
+- Responde toda pergunta com o nome de uma biblioteca, sem explicar o problema que ela resolve.
+- Some por dias sem dar notícia já durante a negociação.
+
+Um sinal só não elimina ninguém. Três ou quatro juntos, sim.
+
+## Como é trabalhar comigo
+
+O processo completo está na página [trabalhe comigo](/pt/work-with-me). Resumindo:
+
+Não mantenho agenda pública de disponibilidade. Primeiro quero entender o contexto, o momento do projeto e onde eu consigo ajudar. Projetos freelance eu avalio conforme o contexto, o escopo e o prazo, e colaborações de longo prazo também estão na mesa.
+
+Para começar, você me manda uma mensagem com seus dados, o formato de colaboração que procura e um resumo do contexto. Respondo em até 24 horas. E-mail e LinkedIn também funcionam.
+
+O que costumo assumir em projetos com React:
+
+- Aplicações web de ponta a ponta com React, Next.js, Node.js e TypeScript, da interface à API e ao banco.
+- Apps mobile com React Native e Expo, e Android nativo quando o produto pede.
+- Funcionalidades com LLMs dentro do produto, como agentes, RAG e ferramentas via MCP.
+- Revisão de arquitetura e de qualidade técnica junto com o time que mantém o código.
+
+Se quiser ver o que já construí antes de conversar, os [projetos](/pt/projects) estão organizados por ano, com links para os que estão no ar.
+
+## Perguntas frequentes
+
+### Qual a diferença entre contratar um desenvolvedor React e um desenvolvedor Next.js?
+
+Next.js é um framework construído em cima do React. Todo desenvolvedor Next.js escreve React, mas nem todo projeto React precisa de Next.js. Se o projeto depende de aparecer no Google, vale procurar alguém com experiência em Next.js. Se é um painel, um app atrás de login ou um app mobile, React com a ferramenta certa para o caso resolve.
+
+### Um desenvolvedor React também faz app mobile?
+
+Com React Native, boa parte do conhecimento se aproveita, mas não é automático. Navegação, publicação nas lojas e recursos do aparelho são assuntos próprios do mobile. Pergunte se a pessoa já publicou um app, não só se conhece React.
+
+### Freelancer ou CLT para um projeto React?
+
+Para um projeto com começo e fim, ou para reforçar um time por um período, freelancer costuma funcionar bem. Para um produto que é o centro do negócio e vai evoluir por anos, vale pensar em alguém fixo no time. Dá também para começar com um freelancer e contratar alguém fixo depois, desde que o código fique documentado e no seu nome.
+
+### Preciso saber programar para contratar um desenvolvedor React?
+
+Não. As perguntas deste texto funcionam sem você ler uma linha de código: usar os projetos, navegar pelo teclado, perguntar sobre decisões e sobre o que acontece quando o trabalho termina. Se puder, peça para alguém técnico de confiança participar de uma conversa.
+
+## Resumindo
+
+Antes de contratar um desenvolvedor React, entenda que tipo de projeto você tem e se ele precisa de SEO. Escolha entre freelancer, agência ou CLT pelo tempo que o projeto vai durar. Use os projetos do portfólio de verdade, olhe TypeScript, testes, acessibilidade e performance, e na entrevista pergunte sobre decisões, não sobre bibliotecas.
+
+Se o seu projeto parece com o que descrevi, [me conta o contexto](/pt/work-with-me).
