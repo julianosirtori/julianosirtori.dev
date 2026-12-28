@@ -34,6 +34,16 @@ export const projects = {
   en: {
     "2026": [
       {
+        id: "conferedocs",
+        title: "ConfereDocs",
+        description:
+          "A SaaS that collects client documents through one link: people see what is missing and photograph each item, no login or app. AI suggests, a person approves, and files land in Google Drive or a ZIP.",
+        href: "https://conferedocs.com.br/",
+        category: "personal",
+        context: "Go · React · PostgreSQL · AI",
+        destination: "product",
+      },
+      {
         id: "black-friday-milena-aranha",
         title: "Black Friday Milena Aranha",
         description:
@@ -52,16 +62,6 @@ export const projects = {
         category: "client",
         context: "Next.js · Tailwind v4",
         destination: "website",
-      },
-      {
-        id: "conferedocs",
-        title: "ConfereDocs",
-        description:
-          "A SaaS that collects client documents through one link: people see what is missing and photograph each item, no login or app. AI suggests, a person approves, and files land in Google Drive or a ZIP.",
-        href: "https://conferedocs.com.br/",
-        category: "personal",
-        context: "Go · React · PostgreSQL · AI",
-        destination: "product",
       },
       {
         id: "prompter",
@@ -215,6 +215,16 @@ export const projects = {
   pt: {
     "2026": [
       {
+        id: "conferedocs",
+        title: "ConfereDocs",
+        description:
+          "SaaS de coleta e conferência de documentos: o cliente abre um link, vê o que falta e fotografa cada item, sem login nem app. A IA sugere, uma pessoa aprova, e os arquivos vão para o Google Drive ou saem em ZIP.",
+        href: "https://conferedocs.com.br/",
+        category: "personal",
+        context: "Go · React · PostgreSQL · IA",
+        destination: "product",
+      },
+      {
         id: "black-friday-milena-aranha",
         title: "Black Friday Milena Aranha",
         description:
@@ -233,16 +243,6 @@ export const projects = {
         category: "client",
         context: "Next.js · Tailwind v4",
         destination: "website",
-      },
-      {
-        id: "conferedocs",
-        title: "ConfereDocs",
-        description:
-          "SaaS de coleta e conferência de documentos: o cliente abre um link, vê o que falta e fotografa cada item, sem login nem app. A IA sugere, uma pessoa aprova, e os arquivos vão para o Google Drive ou saem em ZIP.",
-        href: "https://conferedocs.com.br/",
-        category: "personal",
-        context: "Go · React · PostgreSQL · IA",
-        destination: "product",
       },
       {
         id: "prompter",
