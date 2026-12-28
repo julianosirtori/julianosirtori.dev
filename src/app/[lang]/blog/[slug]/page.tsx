@@ -17,6 +17,7 @@ import { RelatedPosts } from "@/components/RelatedPosts";
 import { importLocale } from "@/locales";
 import { routing } from "@/locales/config";
 import { Link } from "@/locales/navigation";
+import { extractFaq } from "@/lib/faq";
 import { languagesFor } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -143,7 +144,9 @@ export default async function PostPage({ params }: IPostProps) {
 
   const toc = (post.toc ?? []) as TocItem[];
 
-  // Only facts that are visible on the page: title, description, author, dates.
+  const faq = extractFaq(post.body.raw);
+
+  // Only facts that are visible on the page: title, description, author, dates, FAQ.
   const postUrl = `${SITE_URL}/${locale}/blog/${slug}`;
   const blogPostingJsonLd = {
     "@context": "https://schema.org",
@@ -184,6 +187,20 @@ export default async function PostPage({ params }: IPostProps) {
           { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
         ],
       },
+      ...(faq.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${postUrl}#faq`,
+              inLanguage: locale === "pt" ? "pt-BR" : "en",
+              mainEntity: faq.map(({ question, answer }) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: { "@type": "Answer", text: answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
