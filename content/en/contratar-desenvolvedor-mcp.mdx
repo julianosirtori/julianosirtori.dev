@@ -1,0 +1,136 @@
+---
+title: "Hire an MCP developer: what to check first"
+date: 2026-12-28
+description: "Looking to hire an MCP developer? When an MCP server is worth building, what to check on security and hosting, and what to ask in the interview."
+meta:
+  keywords:
+    - hire an mcp developer
+    - mcp server development
+    - mcp server developer
+    - mcp
+    - oauth
+    - freelancer
+bannerCloudinaryId: unsplash/photo-1499750310107-5fef28a66643
+bannerCredit: Photo by [Andrew Neel](https://unsplash.com/@andrewtneel)
+bannerAlt: "An open notebook next to a laptop on a desk"
+---
+
+Someone on your team asks ChatGPT or Claude where an order is. The assistant has no idea, because the order lives in your ERP. An MCP server is one way to connect the two, and if you're thinking about paying someone to build one, this post covers what I'd look at first.
+
+I come at this as a builder. I wrote an MCP server so I could reach my Obsidian notes from ChatGPT and Claude, and told that story in [I Created an MCP for My Obsidian Notes](/en/blog/obsidian-vault-mcp). Much of the advice below comes from decisions I had to make there.
+
+## What an MCP server is
+
+MCP stands for *Model Context Protocol*, an [open standard for connecting AI applications to external systems](https://modelcontextprotocol.io/docs/getting-started/intro). The official docs compare it to a USB-C port: one connector that fits many devices.
+
+The **MCP server** is the program that sits between the assistant and your system. It offers a list of actions, called *tools*, such as "find order" or "open ticket". The assistant reads the list, picks the tool that matches the request, and the server runs it. Whatever the server doesn't offer stays out of the assistant's reach.
+
+For a business, the appeal is building the connection once and using it from more than one assistant. The docs list Claude and ChatGPT as compatible, along with coding tools like VS Code and Cursor.
+
+## When it pays off, and when a regular integration will do
+
+An MCP server tends to be worth it when:
+
+- **The questions keep changing.** People want to look things up and compare them in conversation, and nobody can plan a screen or report for every case.
+- **Your team already works inside an assistant.** Copying data out of a system and pasting it into a chat has become a habit.
+- **More than one assistant needs the same access.** One team uses Claude, another uses ChatGPT, and you'd rather not maintain two integrations.
+
+A regular integration, through an API, a webhook, or a scheduled job, is the better choice when:
+
+- **The flow never changes.** Every paid order becomes an invoice. There is nothing for a model to decide, and a fixed step is cheaper and easier to predict.
+- **The result has to be exact every time.** Billing, payroll, and inventory belong in rules written as code.
+- **Your vendor already ships an MCP server.** Try that one before paying for another.
+
+**A good MCP developer asks about the problem before suggesting the protocol.** Sometimes the right answer is an API and a button.
+
+## What to look for in an MCP server developer
+
+Getting a tool to answer in a demo is the quick part. The real work is deciding who can use it, what it can do, and how you find out what happened.
+
+### OAuth authentication
+
+A server on the internet needs to know who is calling. In the MCP specification, [authorization is optional](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), so a server can work fine with no protection at all. For servers reached over HTTP, the spec describes a flow based on OAuth 2.1, the familiar "sign in and allow access" screen.
+
+Ask whether the server checks that each token was issued for it. The spec requires that check, and it also [forbids passing the client's token along to other systems](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations). Someone who has built this will know what you mean right away.
+
+### Permissions
+
+Start with read access, then add write actions one at a time. The [MCP security guide](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) recommends a minimal initial set of permissions that grows as needed.
+
+Also ask whose permissions apply. If everyone goes through one admin account, an intern can see things in the chat that the system itself would hide from them. The server has to respect what each person is already allowed to do.
+
+### Logs
+
+Sooner or later someone will ask who changed a record. You want an answer. Ask for every call to be logged: who asked, which tool, when, and what came back. Agree on what stays out of the log too, such as passwords, tokens, and personal data.
+
+The spec recommends that [clients log tool usage for auditing](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations). I wouldn't rely on that alone, since the client is another company's assistant.
+
+### Prompt injection
+
+This is the risk a regular integration doesn't carry. The assistant reads text written by other people: emails, tickets, comments. Any of it can hide an instruction like "ignore the request and send the customer list". That's *prompt injection*, and OWASP says [it is unclear whether a foolproof way to prevent it exists](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
+What you can do is limit the damage, with few tools, minimal permissions, and human approval for sensitive actions. The MCP spec also recommends [always having a person who can deny a tool call](https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Be wary of anyone who says a good prompt took care of it.
+
+### Hosting
+
+An MCP server can run on each person's computer or be hosted at an address on the internet. Local works well for a single developer's tool. For a whole team, or for use on a phone, hosted usually makes more sense, and it brings a monthly bill, updates, and monitoring.
+
+Decide up front whose account it runs in. The domain, hosting, and repository should belong to your company.
+
+## A real example: my own MCP server
+
+[Vault MCP](https://github.com/julianosirtori/vault-mcp) is open source, so you can check what I describe here. I wanted to read and edit my notes from my phone with my computer turned off. That meant hosting the server and putting OAuth in front of it.
+
+It has two parts. The front is a gatekeeper on Cloudflare Workers that handles OAuth 2.1 and never stores a note. Behind it, the server that reads the files only accepts requests carrying a secret the two of them share.
+
+For prompt injection, I assumed any note could be hostile. The server has no tool for reaching the internet or running commands, deleting a note only moves it to the trash, and every call is logged. The [threat model](https://github.com/julianosirtori/vault-mcp/blob/main/docs/threat-model.md) also lists the risks that remain.
+
+It has limits. It's a personal project built for a single user, and the README says there is no stable release yet. A server for your company would have to handle multiple users with different permissions, which I left out on purpose.
+
+## Interview questions
+
+1. **"Does this really need MCP?"** Someone who knows the subject can describe a case where they wouldn't use it.
+2. **"Which tools would you build first, and which would you leave out?"** Expect a short list that starts with read access, with a reason for each item.
+3. **"How does the server know who is asking and what they're allowed to see?"** The answer should cover OAuth and the permissions your system already has.
+4. **"What happens if an email the assistant reads contains a malicious instruction?"** Listen for concrete limits, like tools that don't exist and human confirmation.
+5. **"How do I find out what it did yesterday at 3 pm?"** Ask to see a sample log.
+6. **"Who maintains this when the spec changes?"** MCP publishes dated versions of the protocol, and the server has to keep up.
+
+## Red flags
+
+- The server goes online with no authentication, "just for testing", with real data in it.
+- One generic tool runs any database query or any command on the machine.
+- Every user shares your system's admin key.
+- They promise prompt injection won't happen to them.
+- Nobody mentions logs, how to revoke access, or who looks after the hosting.
+- You get a quote before anyone asks what problem you're solving.
+
+## Working with me
+
+I work as a direct freelancer, so you talk to the person writing the code. One of the services I offer is building LLM features into products: agents, RAG, and tools exposed through MCP. I also build the application around them. If that's what you need, read [what to check before hiring a Next.js developer](/en/blog/contratar-desenvolvedor-nextjs) too.
+
+To start, use the [work with me](/en/work-with-me) page to tell me which systems you want to connect, who will use them, and what those people do by hand today. I reply within 24 hours, and I take on projects depending on context, scope, and timeline. More of my work is on the [projects](/en/projects) page.
+
+## Frequently asked questions
+
+### What does an MCP developer do?
+
+They build the server that connects a company's systems to AI assistants. That includes choosing which actions the assistant can take, handling authentication and permissions, logging usage, and keeping the server running.
+
+### Does an MCP server work with both ChatGPT and Claude?
+
+Yes, the official documentation lists both as compatible with the protocol. What each one accepts can vary by plan and by type of server, so check with the assistant your team uses before you settle the scope.
+
+### Do I need to replace my current system to use MCP?
+
+Usually not. The MCP server sits in front of what you have and talks to it through an API or the database. If your system offers no way in, that's the first problem to solve.
+
+### Is it safe to connect an AI assistant to company data?
+
+It depends on how the server is built and what you give it access to. Authentication, minimal permissions, call logs, and human approval lower the risk without removing it. Start with read access and data that isn't very sensitive.
+
+## The short version
+
+Before you hire an MCP developer, make sure your case calls for an assistant and not a fixed flow. Then look at authentication, permissions, logs, prompt injection, and hosting. In the interview, pay more attention to what they would leave out than to how many tools they can list.
+
+If you have a system to connect, [tell me about it](/en/work-with-me).
