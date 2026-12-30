@@ -30,6 +30,9 @@ const contributionKeys = [
   "contributions.mentoring",
 ] as const;
 
+const evidenceLinkClass =
+  "text-fg border-border hover:border-accent hover:text-accent focus-visible:ring-accent rounded-sm border-b pb-0.5 transition-colors focus-visible:ring-2 focus-visible:outline-none";
+
 export async function generateMetadata({
   params,
 }: WorkWithMeProps): Promise<Metadata> {
@@ -92,14 +95,25 @@ export default async function WorkWithMe({ params }: WorkWithMeProps) {
             {contributionKeys.map((key) => (
               <li key={key}>
                 {t(key)}
+                {key === "contributions.web" && (
+                  <p className="text-fg-muted mt-1">
+                    {t.rich("contributions.webEvidence", {
+                      link: (chunks) => (
+                        <Link
+                          href="/blog/contratar-desenvolvedor-nextjs"
+                          className={evidenceLinkClass}
+                        >
+                          {chunks}
+                        </Link>
+                      ),
+                    })}
+                  </p>
+                )}
                 {key === "contributions.ai" && (
                   <p className="text-fg-muted mt-1">
                     {t.rich("contributions.aiEvidence", {
                       link: (chunks) => (
-                        <Link
-                          href="/skills"
-                          className="text-fg border-border hover:border-accent hover:text-accent focus-visible:ring-accent rounded-sm border-b pb-0.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                        >
+                        <Link href="/skills" className={evidenceLinkClass}>
                           {chunks}
                         </Link>
                       ),
