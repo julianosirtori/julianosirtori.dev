@@ -1,0 +1,84 @@
+---
+title: "How I Coordinate Over 20 Bots with Orca"
+date: 2027-01-02
+description: "How I have been using Orca to coordinate development, QA and SEO bots in my projects: the roles, the rules, what went wrong and what I still do myself."
+meta:
+  keywords:
+    - orca
+    - ai agents
+    - claude code
+    - automation
+    - git worktree
+bannerCloudinaryId: unsplash/photo-1593436878396-e943a3cac98f
+bannerCredit: Photo by [Mika Baumeister](https://unsplash.com/@mbaumi)
+bannerAlt: "A crew of workers in orange workwear doing roadwork on a street"
+---
+
+On November 21 I created my first bot in [Orca](https://orca.dev/), to take care of the SEO of my sites. A little over a month later, I have more than 20.
+
+In this article I will show how they are organized, which rules each one follows and the problems that came up along the way.
+
+## What is Orca?
+
+Orca is an [open source project](https://github.com/stablyai/orca), under the MIT license, for running several coding agents at the same time. It does not come with its own model: it uses the subscription you already have, like Claude Code or Codex. In my case, all the bots run on Claude.
+
+Each coding task gets its own [git worktree](https://git-scm.com/docs/git-worktree), which is a separate copy of the repository. That way, two agents can work on the same project without touching each other's files.
+
+Mine run on a Linux server. It is the same requirement I had when [I created the MCP for my Obsidian notes](/en/blog/obsidian-vault-mcp): being able to turn off my computer and have everything keep working.
+
+## One bot for each role
+
+Each bot has a file that says who it is, what it does and what it can never do, and another one with its memory. At [FisioRotina](https://fisiorotina.com.br), the split ended up looking like a team:
+
+* **PO:** turns my ideas into stories with acceptance criteria.
+* **Dev:** builds one story at a time and opens the PR.
+* **Firefighter:** finds and fixes bugs, starting from the issues and Sentry.
+* **Tech Lead:** reviews the PRs and points out what to fix.
+* **QA:** tests as a user and says what works, what breaks and what was not tested.
+* **Design:** evaluates how the app is used and proposes improvements.
+* **Manager:** follows everything and brings me only what needs a decision.
+
+[ConfereDocs](https://conferedocs.com.br/) has a similar team.
+
+In December, the FisioRotina repository had 326 merged PRs. That number shows volume, not quality. For quality, what counts is the review, the CI and the tests that come before each merge.
+
+## The routines
+
+Not all work starts with a request from me. Some automations run on a schedule:
+
+* Every day at noon, a bot reads the tasks in my Obsidian tagged with `#orca` and turns each one into a PR.
+* On weekday mornings, the SEO bot compares the last 7 days of Search Console with the 7 days before.
+* On Fridays, it goes back to the old PRs and answers whether they worked.
+
+That last one matters, because opening a PR is the easy part. In this week's review, only two batches of FisioRotina pages clearly brought in clicks, and most of the other new pages do not even show up on Google yet.
+
+## The rules
+
+The part that matters most is not what the bots do, but what they cannot do. Some of the rules I use:
+
+* At FisioRotina, nothing goes to production without my ok. Database migrations, spending and patient data also go through me.
+* Whoever writes the code is not the one who reviews it.
+* No bot can make up a number. If it has no source, it says it does not know.
+* Whatever was not tested shows up as "not tested" in the PR.
+
+When a bot needs me, it sends a question with options and a recommendation, and I answer with one click or in my own words.
+
+## What went wrong
+
+It is not all sunshine and roses:
+
+* **Server memory:** two Next.js builds at the same time made the server run short of memory. Now one waits for the other to finish.
+* **Usage limit:** more than 20 bots share the same subscription. I had to set a daily cap and a weekly one, so they would not spend it all at once.
+* **The deploy that did not show up:** in two projects on Vercel, the deploy finished successfully, but the domain stayed on the old version, because the deploy still had to be promoted. Since then, the bots open the live page before saying they are done.
+
+## What stays with me
+
+With the bots taking care of the execution, what is left for me is deciding: what gets in, in which order and what can go to production. That is why writing good rules and requests became part of the job.
+
+If you want to start, I suggest the same path: a single bot, with a small and repetitive job, that at first only reads and reports. Once you trust the result, allow the next step.
+
+And yes, this article went through there too: a bot read my posts, put the draft together from the Orca records and opened the PR.
+
+Suggestions are always welcome :)
+
+**That's all folks**

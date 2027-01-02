@@ -1,0 +1,84 @@
+---
+title: "Como coordeno mais de 20 bots com o Orca"
+date: 2027-01-02
+description: "Como tenho usado o Orca para coordenar bots de desenvolvimento, QA e SEO nos meus projetos: os papéis, as regras, o que deu errado e o que ainda faço eu mesmo."
+meta:
+  keywords:
+    - orca
+    - agentes de ia
+    - claude code
+    - automação
+    - git worktree
+bannerCloudinaryId: unsplash/photo-1593436878396-e943a3cac98f
+bannerCredit: Photo by [Mika Baumeister](https://unsplash.com/pt-br/@mbaumi)
+bannerAlt: "Equipe de operários com roupas laranja trabalhando em uma obra na rua"
+---
+
+No dia 21 de novembro criei o meu primeiro bot no [Orca](https://orca.dev/), para cuidar do SEO dos meus sites. Pouco mais de um mês depois, tenho mais de 20.
+
+Neste artigo vou mostrar como eles estão organizados, quais regras cada um segue e os problemas que apareceram no caminho.
+
+## O que é o Orca?
+
+O Orca é um [projeto de código aberto](https://github.com/stablyai/orca), com licença MIT, para rodar vários agentes de programação ao mesmo tempo. Ele não traz um modelo próprio: usa a assinatura que você já tem, como a do Claude Code ou a do Codex. No meu caso, todos os bots rodam com o Claude.
+
+Cada tarefa de código ganha o seu próprio [git worktree](https://git-scm.com/docs/git-worktree), ou seja, uma cópia separada do repositório. Assim, dois agentes trabalham no mesmo projeto sem um mexer nos arquivos do outro.
+
+Os meus rodam em um servidor Linux. É o mesmo requisito que eu tinha quando [criei o MCP das minhas notas do Obsidian](/pt/blog/obsidian-vault-mcp): poder desligar o meu computador e tudo continuar funcionando.
+
+## Um bot para cada papel
+
+Cada bot tem um arquivo que diz quem ele é, o que faz e o que nunca pode fazer, e outro com a memória dele. No [FisioRotina](https://fisiorotina.com.br), a divisão ficou parecida com a de um time:
+
+* **PO:** transforma as minhas ideias em histórias com critérios de aceite.
+* **Dev:** desenvolve uma história por vez e abre o PR.
+* **Bombeiro:** procura e corrige bugs, a partir das issues e do Sentry.
+* **Tech Lead:** revisa os PRs e aponta o que corrigir.
+* **QA:** testa como usuário e diz o que funciona, o que quebra e o que não foi testado.
+* **Design:** avalia o uso do app e propõe melhorias.
+* **Gestor:** acompanha tudo e traz para mim só o que precisa de decisão.
+
+O [ConfereDocs](https://conferedocs.com.br/) tem um time parecido.
+
+Em dezembro, o repositório do FisioRotina teve 326 PRs com merge. Esse número mostra volume, não qualidade. Para a qualidade, o que conta é a revisão, o CI e os testes que vêm antes de cada merge.
+
+## As rotinas
+
+Nem todo trabalho começa com um pedido meu. Algumas automações rodam com hora marcada:
+
+* Todo dia ao meio-dia, um bot lê as tarefas do meu Obsidian marcadas com `#orca` e transforma cada uma em PR.
+* Nos dias úteis de manhã, o bot de SEO compara os últimos 7 dias do Search Console com os 7 anteriores.
+* Às sextas, ele volta aos PRs antigos e responde se eles funcionaram.
+
+Essa última é importante, porque abrir PR é a parte fácil. Na avaliação desta semana, só duas levas de páginas do FisioRotina trouxeram cliques com clareza, e a maioria das outras páginas novas ainda nem aparece no Google.
+
+## As regras
+
+A parte que mais importa não é o que os bots fazem, e sim o que eles não podem fazer. Algumas regras que uso:
+
+* No FisioRotina, nada vai para produção sem o meu ok. Migração de banco, gasto e dados de pacientes também passam por mim.
+* Quem escreve o código não é quem revisa.
+* Nenhum bot pode inventar número. Se não tem fonte, ele diz que não sabe.
+* O que não foi testado aparece como "não testado" no PR.
+
+Quando um bot precisa de mim, ele manda uma pergunta com opções e uma recomendação, e eu respondo com um clique ou com as minhas palavras.
+
+## O que deu errado
+
+Nem tudo são flores:
+
+* **Memória do servidor:** dois builds do Next.js ao mesmo tempo faziam faltar memória. Hoje um espera o outro terminar.
+* **Limite de uso:** mais de 20 bots dividem a mesma assinatura. Precisei definir um teto por dia e outro por semana, para eles não gastarem tudo de uma vez.
+* **Deploy que não aparecia:** em dois projetos na Vercel, o deploy terminava com sucesso, mas o domínio continuava na versão antiga, porque faltava promover o deploy. Desde então, os bots abrem a página no ar antes de dizer que terminaram.
+
+## O que continua comigo
+
+Com os bots cuidando da execução, o que sobra para mim é decidir: o que entra, em que ordem e o que pode ir para produção. Por isso, escrever bem as regras e os pedidos virou parte do serviço.
+
+Se você quer começar, sugiro o mesmo caminho: um bot só, com um trabalho pequeno e repetitivo, que no início apenas lê e relata. Depois que confiar no resultado, libere o próximo passo.
+
+E sim, este artigo também passou por lá: um bot leu os meus posts, montou o rascunho a partir dos registros do Orca e abriu o PR.
+
+Sugestões são sempre bem-vindas :)
+
+**That's all folks**
