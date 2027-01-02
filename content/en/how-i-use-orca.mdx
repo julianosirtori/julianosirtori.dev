@@ -67,7 +67,7 @@ When a bot needs me, it sends a question with options and a recommendation, and 
 
 It is not all sunshine and roses:
 
-* **Server memory:** with about 8 GB of RAM, two Next.js builds at the same time made the server run short of memory. Now one waits for the other to finish.
+* **Server memory:** two Next.js builds at the same time made the server run short of memory. Now one waits for the other to finish.
 * **Usage limit:** more than 20 bots share the same subscription. I had to set a daily cap and a weekly one, so they would not spend it all at once.
 * **The deploy that did not show up:** in two projects on Vercel, the deploy finished successfully, but the domain stayed on the old version, because the deploy still had to be promoted. Since then, the bots open the live page before saying they are done.
 
